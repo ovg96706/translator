@@ -1,0 +1,25 @@
+from translate import Translator
+import keyboard
+
+def translate_text(text_to_translate, from_lang, to_lang):
+    translator = Translator(from_lang=from_lang,to_lang=to_lang)
+    try:
+        translated_text = translator.translate(text_to_translate)
+        return translated_text
+    except Exception as e:
+        return f"Error: {e}"
+
+while True:
+    print('ru (Русский),', 'en (Английский),', 'be (Белорусский),', 'zh (Китайский)')
+    from_lang = str(input('Выберите язык с которого хотите перевести:'))
+
+    print('ru (Русский),', 'en (Английский),', 'be (Белорусский),', 'zh (Китайский)')
+    to_lang = str(input('Выберите язык на который хотите перевести:'))
+
+    text_to_translate = str(input('Введите текст для перевода: '))
+    translated_text = translate_text(text_to_translate, from_lang, to_lang)
+    print(f"Перевод: {translated_text}")
+    print('\nнажмите alt, чтобы продолжить; q, чтобы завершить работу')
+
+    if keyboard.read_key() == "q":
+        break
